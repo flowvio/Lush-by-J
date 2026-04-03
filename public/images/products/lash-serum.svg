@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <!-- ===== BACKGROUND (moody dark fabric) ===== -->
+    <radialGradient id="bgCenter" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#3A2E2A"/>
+      <stop offset="40%" stop-color="#2E2420"/>
+      <stop offset="70%" stop-color="#241C18"/>
+      <stop offset="100%" stop-color="#1A1412"/>
+    </radialGradient>
+    <!-- Fabric folds (subtle curves in background) -->
+    <radialGradient id="fabricHighlight1" cx="20%" cy="30%" r="40%">
+      <stop offset="0%" stop-color="rgba(70,55,48,0.5)"/>
+      <stop offset="100%" stop-color="rgba(70,55,48,0)"/>
+    </radialGradient>
+    <radialGradient id="fabricHighlight2" cx="80%" cy="25%" r="35%">
+      <stop offset="0%" stop-color="rgba(65,50,44,0.4)"/>
+      <stop offset="100%" stop-color="rgba(65,50,44,0)"/>
+    </radialGradient>
+    <radialGradient id="fabricHighlight3" cx="60%" cy="70%" r="30%">
+      <stop offset="0%" stop-color="rgba(60,48,42,0.35)"/>
+      <stop offset="100%" stop-color="rgba(60,48,42,0)"/>
+    </radialGradient>
+
+    <!-- ===== SHADOWS ===== -->
+    <filter id="bottleShadow" x="-30%" y="-10%" width="170%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18" result="blur"/>
+      <feOffset dx="6" dy="16" result="offset"/>
+      <feFlood flood-color="rgba(10,6,4,0.5)" result="color"/>
+      <feComposite in="color" in2="offset" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="textGlow">
+      <feGaussianBlur stdDeviation="1" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- ===== DARK AMBER/ESPRESSO FROSTED BOTTLE ===== -->
+    <linearGradient id="bottleBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2A1E18"/>
+      <stop offset="8%" stop-color="#3A2C22"/>
+      <stop offset="18%" stop-color="#4A3828"/>
+      <stop offset="30%" stop-color="#55402E"/>
+      <stop offset="42%" stop-color="#5A4432"/>
+      <stop offset="55%" stop-color="#564030"/>
+      <stop offset="68%" stop-color="#4E3828"/>
+      <stop offset="82%" stop-color="#3E2C20"/>
+      <stop offset="92%" stop-color="#322218"/>
+      <stop offset="100%" stop-color="#261A14"/>
+    </linearGradient>
+    <!-- Warm amber light hitting the bottle -->
+    <linearGradient id="bottleWarmLight" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="rgba(160,120,70,0)"/>
+      <stop offset="20%" stop-color="rgba(160,120,70,0.08)"/>
+      <stop offset="40%" stop-color="rgba(180,135,80,0.12)"/>
+      <stop offset="55%" stop-color="rgba(170,128,75,0.08)"/>
+      <stop offset="100%" stop-color="rgba(140,100,60,0)"/>
+    </linearGradient>
+    <!-- Left edge reflection -->
+    <linearGradient id="bottleEdgeLeft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(100,75,55,0.6)"/>
+      <stop offset="20%" stop-color="rgba(120,90,65,0.35)"/>
+      <stop offset="40%" stop-color="rgba(80,60,42,0.1)"/>
+      <stop offset="100%" stop-color="rgba(60,42,30,0)"/>
+    </linearGradient>
+    <!-- Right highlight strip -->
+    <linearGradient id="bottleHighlightR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(120,90,65,0)"/>
+      <stop offset="50%" stop-color="rgba(140,105,72,0.15)"/>
+      <stop offset="80%" stop-color="rgba(160,120,80,0.25)"/>
+      <stop offset="95%" stop-color="rgba(130,95,65,0.15)"/>
+      <stop offset="100%" stop-color="rgba(90,65,45,0.05)"/>
+    </linearGradient>
+    <!-- Frosted matte overlay -->
+    <linearGradient id="frostedOverlay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(80,60,45,0.15)"/>
+      <stop offset="30%" stop-color="rgba(60,45,32,0.05)"/>
+      <stop offset="70%" stop-color="rgba(60,45,32,0.08)"/>
+      <stop offset="100%" stop-color="rgba(50,35,25,0.2)"/>
+    </linearGradient>
+
+    <!-- ===== ROSE GOLD CAP ===== -->
+    <linearGradient id="roseGoldBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A6858"/>
+      <stop offset="8%" stop-color="#A8806C"/>
+      <stop offset="18%" stop-color="#C8A08A"/>
+      <stop offset="28%" stop-color="#D8B8A0"/>
+      <stop offset="38%" stop-color="#E8C8B0"/>
+      <stop offset="48%" stop-color="#E0C0A8"/>
+      <stop offset="58%" stop-color="#D0A890"/>
+      <stop offset="68%" stop-color="#C8A088"/>
+      <stop offset="78%" stop-color="#D8B498"/>
+      <stop offset="88%" stop-color="#C09878"/>
+      <stop offset="95%" stop-color="#A07860"/>
+      <stop offset="100%" stop-color="#886850"/>
+    </linearGradient>
+    <!-- Cap vertical highlight bands -->
+    <linearGradient id="roseGoldHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="12%" stop-color="rgba(255,240,230,0.1)"/>
+      <stop offset="22%" stop-color="rgba(255,235,220,0.3)"/>
+      <stop offset="30%" stop-color="rgba(255,230,215,0.45)"/>
+      <stop offset="38%" stop-color="rgba(255,240,225,0.15)"/>
+      <stop offset="55%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="72%" stop-color="rgba(255,235,220,0.12)"/>
+      <stop offset="82%" stop-color="rgba(255,230,215,0.25)"/>
+      <stop offset="90%" stop-color="rgba(255,240,225,0.08)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+    <!-- Cap top bevel -->
+    <linearGradient id="roseGoldTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C09880"/>
+      <stop offset="30%" stop-color="#D8B8A0"/>
+      <stop offset="50%" stop-color="#E8C8B0"/>
+      <stop offset="70%" stop-color="#D0A890"/>
+      <stop offset="100%" stop-color="#B08868"/>
+    </linearGradient>
+    <!-- Cap bottom rim -->
+    <linearGradient id="roseGoldRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7A5848"/>
+      <stop offset="30%" stop-color="#A07860"/>
+      <stop offset="50%" stop-color="#B08868"/>
+      <stop offset="70%" stop-color="#987058"/>
+      <stop offset="100%" stop-color="#785040"/>
+    </linearGradient>
+
+    <!-- ===== STONE/MARBLE SURFACE ===== -->
+    <linearGradient id="stoneTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2A2424"/>
+      <stop offset="25%" stop-color="#302828"/>
+      <stop offset="50%" stop-color="#2C2626"/>
+      <stop offset="75%" stop-color="#342C2C"/>
+      <stop offset="100%" stop-color="#282222"/>
+    </linearGradient>
+    <linearGradient id="stoneSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A2424"/>
+      <stop offset="100%" stop-color="#1E1818"/>
+    </linearGradient>
+
+    <!-- Rose gold text color -->
+    <linearGradient id="roseGoldText" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C8A088"/>
+      <stop offset="30%" stop-color="#D8B8A0"/>
+      <stop offset="50%" stop-color="#E0C0A8"/>
+      <stop offset="70%" stop-color="#D0A890"/>
+      <stop offset="100%" stop-color="#C09880"/>
+    </linearGradient>
+    <linearGradient id="roseGoldTextLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D8B8A0"/>
+      <stop offset="50%" stop-color="#C8A890"/>
+      <stop offset="100%" stop-color="#B89878"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ===== BACKGROUND ===== -->
+  <rect width="800" height="800" fill="url(#bgCenter)"/>
+  <!-- Fabric fold highlights -->
+  <rect width="800" height="800" fill="url(#fabricHighlight1)"/>
+  <rect width="800" height="800" fill="url(#fabricHighlight2)"/>
+  <rect width="800" height="800" fill="url(#fabricHighlight3)"/>
+  <!-- Subtle fabric texture curves -->
+  <path d="M0,200 Q150,180 200,250 Q280,350 100,500 Q50,560 0,600Z" fill="rgba(55,42,36,0.2)"/>
+  <path d="M800,150 Q650,180 620,280 Q590,400 700,480 Q760,520 800,550Z" fill="rgba(50,38,32,0.18)"/>
+  <path d="M300,800 Q350,700 500,720 Q650,740 700,800Z" fill="rgba(48,36,30,0.15)"/>
+  <!-- Deeper fabric shadows -->
+  <path d="M0,350 Q80,320 120,400 Q160,500 60,580 Q20,600 0,620Z" fill="rgba(20,14,10,0.15)"/>
+  <path d="M800,300 Q720,320 690,400 Q660,480 740,540 Q780,560 800,580Z" fill="rgba(20,14,10,0.12)"/>
+
+  <!-- ===== DARK STONE/MARBLE SURFACE ===== -->
+  <!-- Surface top (elliptical) -->
+  <ellipse cx="400" cy="640" rx="280" ry="45" fill="url(#stoneTop)"/>
+  <!-- Surface edge/side -->
+  <path d="M120,640 Q120,660 130,680 Q200,720 400,720 Q600,720 670,680 Q680,660 680,640" fill="url(#stoneSide)" opacity="0.8"/>
+  <!-- Stone edge highlight -->
+  <ellipse cx="400" cy="640" rx="280" ry="45" fill="none" stroke="rgba(80,70,65,0.3)" stroke-width="0.5"/>
+  <!-- Subtle stone veining -->
+  <path d="M200,635 Q300,630 350,638 Q420,645 500,633 Q560,628 600,640" fill="none" stroke="rgba(60,50,45,0.15)" stroke-width="0.8"/>
+  <path d="M250,642 Q350,648 450,640 Q530,635 580,645" fill="none" stroke="rgba(55,45,40,0.1)" stroke-width="0.5"/>
+
+  <!-- Bottom shadow on stone -->
+  <ellipse cx="405" cy="638" rx="75" ry="14" fill="rgba(8,4,2,0.4)"/>
+  <ellipse cx="405" cy="638" rx="55" ry="8" fill="rgba(5,2,1,0.3)"/>
+
+  <!-- ================================================================ -->
+  <!-- BOTTLE                                                            -->
+  <!-- ================================================================ -->
+  <g transform="translate(330, 160)" filter="url(#bottleShadow)">
+
+    <!-- ─── ROSE GOLD CAP ─── -->
+    <g>
+      <!-- Cap body (cylindrical) -->
+      <rect x="14" y="0" width="112" height="100" rx="5" fill="url(#roseGoldBody)"/>
+      <!-- Cap highlight bands -->
+      <rect x="14" y="0" width="112" height="100" rx="5" fill="url(#roseGoldHighlight)"/>
+      <!-- Cap top bevel -->
+      <rect x="14" y="0" width="112" height="8" rx="4" fill="url(#roseGoldTop)" opacity="0.7"/>
+      <!-- Very top edge -->
+      <rect x="16" y="0" width="108" height="2" rx="1" fill="rgba(230,200,180,0.4)"/>
+      <!-- Cap bottom rim -->
+      <rect x="14" y="94" width="112" height="6" rx="2" fill="url(#roseGoldRim)"/>
+      <!-- Vertical reflection lines on cap -->
+      <rect x="42" y="5" width="1.5" height="88" fill="rgba(255,235,220,0.2)" rx="0.75"/>
+      <rect x="55" y="5" width="2.5" height="88" fill="rgba(255,240,228,0.15)" rx="1"/>
+      <rect x="88" y="5" width="1" height="88" fill="rgba(255,230,215,0.12)" rx="0.5"/>
+      <rect x="100" y="5" width="2" height="88" fill="rgba(255,235,220,0.1)" rx="1"/>
+    </g>
+
+    <!-- ─── BOTTLE BODY ─── -->
+    <g>
+      <!-- Main body shape -->
+      <rect x="18" y="100" width="104" height="370" rx="8" fill="url(#bottleBody)"/>
+      <!-- Warm ambient light -->
+      <rect x="18" y="100" width="104" height="370" rx="8" fill="url(#bottleWarmLight)"/>
+      <!-- Frosted matte layer -->
+      <rect x="18" y="100" width="104" height="370" rx="8" fill="url(#frostedOverlay)"/>
+      <!-- Left edge reflection -->
+      <rect x="18" y="100" width="35" height="370" rx="8" fill="url(#bottleEdgeLeft)" opacity="0.6"/>
+      <!-- Right highlight -->
+      <rect x="72" y="100" width="50" height="370" rx="8" fill="url(#bottleHighlightR)" opacity="0.5"/>
+
+      <!-- Subtle bottle outline -->
+      <rect x="18" y="100" width="104" height="370" rx="8" fill="none" stroke="rgba(100,75,55,0.15)" stroke-width="0.5"/>
+
+      <!-- ─── ROSE GOLD TEXT ON BOTTLE ─── -->
+      <g filter="url(#textGlow)">
+        <!-- "LASH" -->
+        <text x="70" y="258" text-anchor="middle" font-family="'Cormorant Garamond','Georgia',serif" font-weight="600" font-size="17" fill="url(#roseGoldText)" letter-spacing="2.5" opacity="0.8">LASH</text>
+        <!-- "GROWTH" -->
+        <text x="70" y="280" text-anchor="middle" font-family="'Cormorant Garamond','Georgia',serif" font-weight="600" font-size="17" fill="url(#roseGoldText)" letter-spacing="1" opacity="0.8">GROWTH</text>
+        <!-- "by J" in script -->
+        <text x="70" y="308" text-anchor="middle" font-family="'Pinyon Script','Brush Script MT',cursive" font-size="22" fill="url(#roseGoldTextLight)" opacity="0.75">by J</text>
+      </g>
+
+      <!-- "BROW & EYELASH SERUM" small text -->
+      <text x="70" y="332" text-anchor="middle" font-family="'Montserrat','Helvetica',sans-serif" font-weight="300" font-size="4.5" fill="url(#roseGoldTextLight)" letter-spacing="1.5" opacity="0.55">BROW &amp; EYELASH SERUM</text>
+
+      <!-- ─── Bottle Neck (transition between cap and body) ─── -->
+      <rect x="20" y="98" width="100" height="10" rx="3" fill="rgba(40,30,22,0.6)"/>
+      <!-- Neck highlight -->
+      <rect x="40" y="99" width="25" height="8" rx="2" fill="rgba(100,75,55,0.15)"/>
+    </g>
+
+    <!-- ─── Bottle Bottom ─── -->
+    <rect x="20" y="464" width="100" height="6" rx="3" fill="rgba(30,20,15,0.5)"/>
+    <ellipse cx="70" cy="472" rx="35" ry="3" fill="rgba(60,45,35,0.15)"/>
+  </g>
+
+  <!-- ===== BOTTLE REFLECTION ON STONE ===== -->
+  <g transform="translate(330, 640) scale(1, -0.12)" opacity="0.08">
+    <rect x="18" y="0" width="104" height="370" rx="8" fill="url(#bottleBody)"/>
+    <rect x="14" y="370" width="112" height="100" rx="5" fill="url(#roseGoldBody)"/>
+  </g>
+
+  <!-- ===== SPARKLE ACCENT (bottom right, matching reference) ===== -->
+  <g transform="translate(700, 680)" filter="url(#softGlow)" opacity="0.35">
+    <path d="M0,-16 C2,-5 5,-2 16,0 C5,2 2,5 0,16 C-2,5 -5,2 -16,0 C-5,-2 -2,-5 0,-16Z" fill="rgba(220,200,180,0.6)"/>
+    <path d="M0,-9 C1,-3 3,-1 9,0 C3,1 1,3 0,9 C-1,3 -3,1 -9,0 C-3,-1 -1,-3 0,-9Z" fill="rgba(235,215,195,0.4)"/>
+  </g>
+
+  <!-- Subtle warm light spill on top left -->
+  <radialGradient id="warmSpill" cx="30%" cy="20%" r="35%">
+    <stop offset="0%" stop-color="rgba(120,85,60,0.06)"/>
+    <stop offset="100%" stop-color="rgba(120,85,60,0)"/>
+  </radialGradient>
+  <rect width="800" height="800" fill="url(#warmSpill)"/>
+
+  <!-- Very subtle vignette -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="60%">
+    <stop offset="0%" stop-color="rgba(0,0,0,0)"/>
+    <stop offset="80%" stop-color="rgba(0,0,0,0)"/>
+    <stop offset="100%" stop-color="rgba(0,0,0,0.25)"/>
+  </radialGradient>
+  <rect width="800" height="800" fill="url(#vignette)"/>
+</svg>

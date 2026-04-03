@@ -1,0 +1,422 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <!-- ===== BACKGROUND ===== -->
+    <radialGradient id="bg" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FFFAF6"/>
+      <stop offset="60%" stop-color="#F8EDE5"/>
+      <stop offset="100%" stop-color="#F0E0D6"/>
+    </radialGradient>
+
+    <!-- ===== SHADOWS ===== -->
+    <filter id="dropShadow" x="-20%" y="-10%" width="150%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="blur"/>
+      <feOffset dx="4" dy="12" result="offset"/>
+      <feFlood flood-color="rgba(43,27,23,0.18)" result="color"/>
+      <feComposite in="color" in2="offset" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="boxShadow" x="-15%" y="-5%" width="140%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="blur"/>
+      <feOffset dx="8" dy="14" result="offset"/>
+      <feFlood flood-color="rgba(43,27,23,0.14)" result="color"/>
+      <feComposite in="color" in2="offset" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="innerGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+
+    <!-- ===== GLASS TUBE ===== -->
+    <linearGradient id="tubeBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E8E2DC"/>
+      <stop offset="8%" stop-color="#F5F0EC"/>
+      <stop offset="18%" stop-color="#FEFEFE"/>
+      <stop offset="35%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FDFCFB"/>
+      <stop offset="75%" stop-color="#FEFEFE"/>
+      <stop offset="88%" stop-color="#F8F4F0"/>
+      <stop offset="100%" stop-color="#E5DFD8"/>
+    </linearGradient>
+    <linearGradient id="tubeHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="10%" stop-color="rgba(255,255,255,0.85)"/>
+      <stop offset="18%" stop-color="rgba(255,255,255,0.95)"/>
+      <stop offset="25%" stop-color="rgba(255,255,255,0.3)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+    <linearGradient id="tubeEdgeRight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="60%" stop-color="rgba(255,255,255,0.2)"/>
+      <stop offset="85%" stop-color="rgba(255,255,255,0.7)"/>
+      <stop offset="100%" stop-color="rgba(200,192,184,0.5)"/>
+    </linearGradient>
+
+    <!-- ===== CLEAR GLOSS LIQUID ===== -->
+    <linearGradient id="clearLiquid" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="rgba(248,240,228,0.45)"/>
+      <stop offset="25%" stop-color="rgba(255,252,245,0.25)"/>
+      <stop offset="50%" stop-color="rgba(252,248,238,0.3)"/>
+      <stop offset="75%" stop-color="rgba(255,250,240,0.2)"/>
+      <stop offset="100%" stop-color="rgba(245,235,222,0.5)"/>
+    </linearGradient>
+    <linearGradient id="liquidMeniscus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.5)"/>
+      <stop offset="40%" stop-color="rgba(255,252,245,0.15)"/>
+      <stop offset="100%" stop-color="rgba(248,240,228,0.05)"/>
+    </linearGradient>
+    <linearGradient id="liquidSheen" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.35)"/>
+      <stop offset="50%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.15)"/>
+    </linearGradient>
+
+    <!-- ===== BLACK CAP ===== -->
+    <linearGradient id="capBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="15%" stop-color="#2A2A2A"/>
+      <stop offset="30%" stop-color="#333333"/>
+      <stop offset="50%" stop-color="#2E2E2E"/>
+      <stop offset="75%" stop-color="#222222"/>
+      <stop offset="100%" stop-color="#141414"/>
+    </linearGradient>
+    <linearGradient id="capHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="15%" stop-color="rgba(255,255,255,0.12)"/>
+      <stop offset="25%" stop-color="rgba(255,255,255,0.06)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+    <linearGradient id="capTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3A3A3A"/>
+      <stop offset="100%" stop-color="#1E1E1E"/>
+    </linearGradient>
+
+    <!-- ===== GOLD CAP ===== -->
+    <linearGradient id="goldBody" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#A08540"/>
+      <stop offset="15%" stop-color="#C4A855"/>
+      <stop offset="30%" stop-color="#E8D48A"/>
+      <stop offset="45%" stop-color="#F2E0A0"/>
+      <stop offset="55%" stop-color="#D4BA70"/>
+      <stop offset="70%" stop-color="#C9A96E"/>
+      <stop offset="85%" stop-color="#B89850"/>
+      <stop offset="100%" stop-color="#9A7E38"/>
+    </linearGradient>
+    <linearGradient id="goldHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="25%" stop-color="rgba(255,255,255,0.35)"/>
+      <stop offset="35%" stop-color="rgba(255,255,255,0.5)"/>
+      <stop offset="45%" stop-color="rgba(255,255,255,0.1)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+    <linearGradient id="goldTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D4BA70"/>
+      <stop offset="50%" stop-color="#F0DDA0"/>
+      <stop offset="100%" stop-color="#C4A855"/>
+    </linearGradient>
+
+    <!-- ===== HOLOGRAPHIC BOX ===== -->
+    <linearGradient id="holoBase" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#F0E0E4"/>
+      <stop offset="12%" stop-color="#E8E0D8"/>
+      <stop offset="22%" stop-color="#D8E8E0"/>
+      <stop offset="32%" stop-color="#D0D8E8"/>
+      <stop offset="42%" stop-color="#E0D4E8"/>
+      <stop offset="52%" stop-color="#E8D0D8"/>
+      <stop offset="62%" stop-color="#F0E8D0"/>
+      <stop offset="72%" stop-color="#D8E8D8"/>
+      <stop offset="82%" stop-color="#D4D8E8"/>
+      <stop offset="92%" stop-color="#E8D8E0"/>
+      <stop offset="100%" stop-color="#F0E0E4"/>
+    </linearGradient>
+    <linearGradient id="holoSheen" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.5)"/>
+      <stop offset="15%" stop-color="rgba(255,255,255,0.05)"/>
+      <stop offset="30%" stop-color="rgba(255,255,255,0.35)"/>
+      <stop offset="50%" stop-color="rgba(255,255,255,0.0)"/>
+      <stop offset="70%" stop-color="rgba(255,255,255,0.25)"/>
+      <stop offset="85%" stop-color="rgba(255,255,255,0.0)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.15)"/>
+    </linearGradient>
+    <linearGradient id="holoRainbow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(220,180,200,0.25)"/>
+      <stop offset="20%" stop-color="rgba(180,220,200,0.2)"/>
+      <stop offset="40%" stop-color="rgba(200,180,220,0.25)"/>
+      <stop offset="60%" stop-color="rgba(220,200,170,0.2)"/>
+      <stop offset="80%" stop-color="rgba(180,200,220,0.25)"/>
+      <stop offset="100%" stop-color="rgba(220,180,200,0.2)"/>
+    </linearGradient>
+    <linearGradient id="holoSide" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#D0C4C8"/>
+      <stop offset="30%" stop-color="#C8CCC8"/>
+      <stop offset="60%" stop-color="#C4C8D0"/>
+      <stop offset="100%" stop-color="#CCC4CC"/>
+    </linearGradient>
+    <linearGradient id="holoSideSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.2)"/>
+      <stop offset="50%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.1)"/>
+    </linearGradient>
+
+    <!-- ===== WAND ===== -->
+    <linearGradient id="wandStick" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E8E8E8"/>
+      <stop offset="20%" stop-color="#F8F8F8"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="80%" stop-color="#F4F4F4"/>
+      <stop offset="100%" stop-color="#E0E0E0"/>
+    </linearGradient>
+
+    <!-- ===== JASMINE BOTANICALS ===== -->
+    <linearGradient id="leafGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7A9E72"/>
+      <stop offset="50%" stop-color="#8BAA80"/>
+      <stop offset="100%" stop-color="#6E9068"/>
+    </linearGradient>
+
+    <!-- Floor reflection -->
+    <linearGradient id="floorReflect" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(200,190,180,0.15)"/>
+      <stop offset="100%" stop-color="rgba(200,190,180,0)"/>
+    </linearGradient>
+
+    <!-- Clip paths -->
+    <clipPath id="tubeClip">
+      <rect x="0" y="0" width="100" height="340" rx="6"/>
+    </clipPath>
+    <clipPath id="tubeClip2">
+      <rect x="0" y="0" width="88" height="310" rx="5"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" fill="url(#bg)"/>
+
+  <!-- Floor shadow / reflection area -->
+  <ellipse cx="380" cy="680" rx="260" ry="25" fill="rgba(180,160,150,0.08)"/>
+  <ellipse cx="380" cy="685" rx="200" ry="12" fill="rgba(160,140,130,0.06)"/>
+
+  <!-- ================================================================ -->
+  <!-- HOLOGRAPHIC BOX (right side, slightly behind and angled)         -->
+  <!-- ================================================================ -->
+  <g transform="translate(420, 100) rotate(6)" filter="url(#boxShadow)">
+    <!-- Box front face -->
+    <rect x="0" y="0" width="155" height="510" rx="3" fill="url(#holoBase)"/>
+    <rect x="0" y="0" width="155" height="510" rx="3" fill="url(#holoRainbow)"/>
+    <rect x="0" y="0" width="155" height="510" rx="3" fill="url(#holoSheen)"/>
+    <!-- Subtle edge -->
+    <rect x="0" y="0" width="155" height="510" rx="3" fill="none" stroke="rgba(180,170,165,0.3)" stroke-width="0.5"/>
+
+    <!-- Box side face (3D depth) -->
+    <g transform="skewY(-4)">
+      <rect x="155" y="6" width="38" height="508" fill="url(#holoSide)"/>
+      <rect x="155" y="6" width="38" height="508" fill="url(#holoSideSheen)"/>
+      <rect x="155" y="6" width="38" height="508" fill="none" stroke="rgba(170,160,155,0.25)" stroke-width="0.5"/>
+    </g>
+
+    <!-- Box top face -->
+    <polygon points="0,0 155,0 193,-12 38,-12" fill="#DDD4D0" opacity="0.7"/>
+    <polygon points="0,0 155,0 193,-12 38,-12" fill="none" stroke="rgba(180,170,165,0.2)" stroke-width="0.5"/>
+
+    <!-- ─── Box branding ─── -->
+    <!-- Floral icon (simplified jasmine sprig) -->
+    <g transform="translate(78, 90)" opacity="0.55">
+      <!-- Stem -->
+      <path d="M0,18 C-2,10 -1,2 0,-8 C1,-16 3,-22 2,-30" fill="none" stroke="#6E9068" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Leaves -->
+      <path d="M0,-8 C-6,-14 -12,-12 -14,-8 C-12,-10 -6,-10 0,-8Z" fill="#8BAA80" opacity="0.7"/>
+      <path d="M0,-8 C6,-14 12,-12 14,-8 C12,-10 6,-10 0,-8Z" fill="#7A9E72" opacity="0.7"/>
+      <path d="M2,-22 C-4,-28 -10,-26 -12,-22 C-10,-24 -4,-24 2,-22Z" fill="#8BAA80" opacity="0.6"/>
+      <path d="M2,-22 C8,-28 12,-24 13,-20 C11,-22 7,-23 2,-22Z" fill="#7A9E72" opacity="0.6"/>
+      <!-- Bud -->
+      <circle cx="1" cy="-30" r="3.5" fill="#F2D4D7" opacity="0.7"/>
+      <circle cx="1" cy="-30" r="2" fill="#E8C0C4" opacity="0.5"/>
+    </g>
+
+    <!-- "LUSH" -->
+    <text x="78" y="190" text-anchor="middle" font-family="'Cormorant Garamond','Georgia',serif" font-weight="700" font-size="52" fill="#2B1B17" letter-spacing="4" opacity="0.85">LUSH</text>
+    <!-- "by J" -->
+    <text x="78" y="238" text-anchor="middle" font-family="'Pinyon Script','Brush Script MT',cursive" font-size="40" fill="#D4878F" opacity="0.75">by J</text>
+    <!-- Gold divider -->
+    <line x1="32" y1="255" x2="124" y2="255" stroke="#C9A96E" stroke-width="0.8" opacity="0.5"/>
+    <!-- Product name -->
+    <text x="78" y="285" text-anchor="middle" font-family="'Montserrat','Helvetica',sans-serif" font-weight="500" font-size="11" fill="#8A7A72" letter-spacing="5" opacity="0.7">JASMINE</text>
+    <text x="78" y="302" text-anchor="middle" font-family="'Montserrat','Helvetica',sans-serif" font-weight="300" font-size="8" fill="#A09088" letter-spacing="3" opacity="0.6">LIP GLOSS</text>
+
+    <!-- Subtle holographic color bands -->
+    <rect x="8" y="340" width="139" height="0.5" fill="rgba(180,200,220,0.2)"/>
+    <rect x="8" y="380" width="139" height="0.5" fill="rgba(200,180,220,0.15)"/>
+    <rect x="8" y="420" width="139" height="0.5" fill="rgba(220,200,180,0.15)"/>
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- MAIN LIP GLOSS TUBE (foreground, open with wand out)             -->
+  <!-- ================================================================ -->
+  <g transform="translate(150, 95)" filter="url(#dropShadow)">
+
+    <!-- ─── Applicator Wand (pulled out, slight angle) ─── -->
+    <g transform="translate(65, -10) rotate(-5)">
+      <!-- Wand stick -->
+      <rect x="-2.5" y="-210" width="5" height="195" rx="2.5" fill="url(#wandStick)"/>
+      <!-- Stick highlight -->
+      <rect x="-1" y="-210" width="1.5" height="195" rx="0.75" fill="rgba(255,255,255,0.6)"/>
+      <!-- Doe foot applicator -->
+      <ellipse cx="0" cy="-218" rx="9" ry="16" fill="#F8F6F4"/>
+      <ellipse cx="0" cy="-218" rx="7" ry="13" fill="#FEFEFE"/>
+      <!-- Fuzzy texture on applicator -->
+      <ellipse cx="0" cy="-218" rx="7" ry="13" fill="rgba(245,240,235,0.5)"/>
+      <!-- Highlight on applicator -->
+      <ellipse cx="-2" cy="-220" rx="3" ry="8" fill="rgba(255,255,255,0.6)"/>
+      <!-- Gloss residue on tip -->
+      <ellipse cx="0" cy="-224" rx="4" ry="5" fill="rgba(255,248,235,0.4)"/>
+    </g>
+
+    <!-- ─── Black Cap (separated, above tube) ─── -->
+    <g transform="translate(0, -25)">
+      <!-- Cap body -->
+      <rect x="10" y="0" width="100" height="62" rx="4" fill="url(#capBody)"/>
+      <!-- Cap highlight strip -->
+      <rect x="10" y="0" width="100" height="62" rx="4" fill="url(#capHighlight)"/>
+      <!-- Cap top bevel -->
+      <rect x="10" y="0" width="100" height="5" rx="3" fill="url(#capTop)" opacity="0.6"/>
+      <!-- Cap bottom edge -->
+      <rect x="12" y="57" width="96" height="2" rx="1" fill="rgba(60,60,60,0.5)"/>
+      <!-- Inner rim visible -->
+      <rect x="18" y="58" width="84" height="3" rx="1" fill="rgba(40,40,40,0.8)"/>
+      <!-- Subtle reflection -->
+      <rect x="22" y="8" width="8" height="46" rx="4" fill="rgba(255,255,255,0.06)"/>
+    </g>
+
+    <!-- ─── Glass Tube Body ─── -->
+    <!-- Outer tube shape -->
+    <rect x="10" y="42" width="100" height="350" rx="6" fill="url(#tubeBody)"/>
+    <!-- Subtle border -->
+    <rect x="10" y="42" width="100" height="350" rx="6" fill="none" stroke="rgba(190,180,170,0.35)" stroke-width="0.75"/>
+
+    <!-- Inner area (slightly inset for glass depth feel) -->
+    <g transform="translate(15, 47)" clip-path="url(#tubeClip2)">
+      <!-- Inner background (very slight warmth) -->
+      <rect x="0" y="0" width="88" height="310" rx="4" fill="#FEFDFB"/>
+
+      <!-- ─── Clear Gloss Liquid (bottom 60%) ─── -->
+      <rect x="0" y="120" width="88" height="190" rx="2" fill="url(#clearLiquid)"/>
+      <!-- Meniscus at top of liquid -->
+      <ellipse cx="44" cy="122" rx="42" ry="6" fill="url(#liquidMeniscus)"/>
+      <!-- Liquid sheen -->
+      <rect x="5" y="125" width="30" height="180" rx="2" fill="url(#liquidSheen)"/>
+      <!-- Tiny bubbles in liquid -->
+      <circle cx="30" cy="180" r="2" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+      <circle cx="55" cy="220" r="1.5" fill="rgba(255,255,255,0.25)"/>
+      <circle cx="40" cy="260" r="1" fill="rgba(255,255,255,0.2)"/>
+      <circle cx="65" cy="195" r="1.2" fill="rgba(255,255,255,0.2)"/>
+
+      <!-- ─── Jasmine Botanicals Floating in Liquid ─── -->
+      <!-- Leaf 1 (large, mid-depth) -->
+      <g transform="translate(32, 200) rotate(30)">
+        <path d="M0,0 C4,-10 12,-18 15,-28 C17,-18 10,-8 0,0Z" fill="url(#leafGreen)" opacity="0.45"/>
+        <path d="M7.5,-14 L0,0" fill="none" stroke="rgba(110,144,104,0.3)" stroke-width="0.5"/>
+        <!-- Leaf vein details -->
+        <path d="M4,-7 L2,-3" fill="none" stroke="rgba(110,144,104,0.2)" stroke-width="0.3"/>
+        <path d="M10,-16 L7,-10" fill="none" stroke="rgba(110,144,104,0.2)" stroke-width="0.3"/>
+      </g>
+      <!-- Leaf 2 (smaller, deeper) -->
+      <g transform="translate(58, 260) rotate(-20)">
+        <path d="M0,0 C3,-7 9,-13 11,-20 C13,-13 8,-5 0,0Z" fill="url(#leafGreen)" opacity="0.35"/>
+        <path d="M5.5,-10 L0,0" fill="none" stroke="rgba(110,144,104,0.25)" stroke-width="0.4"/>
+      </g>
+      <!-- Leaf 3 (tiny, near bottom) -->
+      <g transform="translate(25, 290) rotate(50)">
+        <path d="M0,0 C2,-5 6,-9 8,-14 C9,-9 5,-3 0,0Z" fill="url(#leafGreen)" opacity="0.3"/>
+      </g>
+      <!-- Petal cluster 1 -->
+      <g transform="translate(50, 230) rotate(15)" opacity="0.35">
+        <ellipse cx="0" cy="-5" rx="3.5" ry="6" fill="#FFF8F0" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-5" rx="3.5" ry="6" fill="#FFF4EA" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-5" rx="3.5" ry="6" fill="#FFF8F0" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-5" rx="3.5" ry="6" fill="#FFF4EA" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-5" rx="3.5" ry="6" fill="#FFF8F0" transform="rotate(288)"/>
+        <circle cx="0" cy="0" r="2.5" fill="#F5E8D8" opacity="0.6"/>
+      </g>
+      <!-- Petal cluster 2 (smaller) -->
+      <g transform="translate(28, 280) rotate(-25)" opacity="0.28">
+        <ellipse cx="0" cy="-4" rx="2.5" ry="4.5" fill="#FFF8F0" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-4" rx="2.5" ry="4.5" fill="#FFF4EA" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-4" rx="2.5" ry="4.5" fill="#FFF8F0" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-4" rx="2.5" ry="4.5" fill="#FFF4EA" transform="rotate(270)"/>
+        <circle cx="0" cy="0" r="1.8" fill="#F0E0D0" opacity="0.5"/>
+      </g>
+      <!-- Single floating petal -->
+      <ellipse cx="68" cy="170" rx="3" ry="5" fill="#FFF6EE" opacity="0.25" transform="rotate(40, 68, 170)"/>
+    </g>
+
+    <!-- ─── Tube Branding (printed on glass) ─── -->
+    <!-- Floral icon -->
+    <g transform="translate(60, 100)" opacity="0.4">
+      <path d="M0,12 C-1,6 -0.5,1 0,-5 C0.5,-10 1.5,-14 1,-18" fill="none" stroke="#7A9E72" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M0,-5 C-4,-9 -8,-8 -9,-5 C-7,-7 -4,-7 0,-5Z" fill="#8BAA80" opacity="0.6"/>
+      <path d="M0,-5 C4,-9 8,-8 9,-5 C7,-7 4,-7 0,-5Z" fill="#7A9E72" opacity="0.6"/>
+      <circle cx="0.5" cy="-18" r="2.5" fill="#F2D4D7" opacity="0.5"/>
+    </g>
+    <!-- "LUSH" text -->
+    <text x="60" y="148" text-anchor="middle" font-family="'Cormorant Garamond','Georgia',serif" font-weight="700" font-size="22" fill="rgba(212,135,143,0.55)" letter-spacing="2">LUSH</text>
+    <!-- "by J" text -->
+    <text x="60" y="168" text-anchor="middle" font-family="'Pinyon Script','Brush Script MT',cursive" font-size="18" fill="rgba(212,135,143,0.4)">by J</text>
+
+    <!-- ─── Glass Reflections (on top of everything) ─── -->
+    <!-- Primary left highlight -->
+    <rect x="14" y="48" width="18" height="338" rx="5" fill="url(#tubeHighlight)" opacity="0.7"/>
+    <!-- Secondary right edge highlight -->
+    <rect x="78" y="48" width="28" height="338" rx="5" fill="url(#tubeEdgeRight)" opacity="0.5"/>
+    <!-- Top reflection arc -->
+    <ellipse cx="60" cy="46" rx="40" ry="4" fill="rgba(255,255,255,0.4)"/>
+
+    <!-- ─── Tube Bottom ─── -->
+    <rect x="12" y="386" width="96" height="8" rx="4" fill="rgba(210,200,192,0.4)"/>
+    <ellipse cx="60" cy="394" rx="30" ry="3" fill="rgba(255,255,255,0.2)"/>
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- SECOND TUBE (background, closed with gold cap, partial view)     -->
+  <!-- ================================================================ -->
+  <g transform="translate(310, 210) rotate(2)" opacity="0.3" filter="url(#softBlur)">
+    <!-- Gold cap -->
+    <rect x="0" y="0" width="85" height="58" rx="3" fill="url(#goldBody)"/>
+    <rect x="0" y="0" width="85" height="58" rx="3" fill="url(#goldHighlight)"/>
+    <!-- Tube body -->
+    <rect x="0" y="55" width="85" height="280" rx="5" fill="url(#tubeBody)"/>
+    <rect x="0" y="55" width="85" height="280" rx="5" fill="url(#tubeHighlight)" opacity="0.4"/>
+    <!-- Faint liquid -->
+    <rect x="5" y="170" width="75" height="160" rx="3" fill="rgba(248,240,228,0.3)"/>
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- SPARKLE / LIGHT CATCH ACCENTS                                     -->
+  <!-- ================================================================ -->
+  <g opacity="0.4">
+    <!-- 4-point star sparkle -->
+    <g transform="translate(600, 140)" filter="url(#innerGlow)">
+      <path d="M0,-8 C1,-2 2,-1 8,0 C2,1 1,2 0,8 C-1,2 -2,1 -8,0 C-2,-1 -1,-2 0,-8Z" fill="#C9A96E" opacity="0.5"/>
+    </g>
+    <g transform="translate(135, 420)" filter="url(#innerGlow)">
+      <path d="M0,-5 C0.7,-1.5 1.5,-0.7 5,0 C1.5,0.7 0.7,1.5 0,5 C-0.7,1.5 -1.5,0.7 -5,0 C-1.5,-0.7 -0.7,-1.5 0,-5Z" fill="#D4878F" opacity="0.4"/>
+    </g>
+    <g transform="translate(520, 580)" filter="url(#innerGlow)">
+      <path d="M0,-4 C0.5,-1 1,-0.5 4,0 C1,0.5 0.5,1 0,4 C-0.5,1 -1,0.5 -4,0 C-1,-0.5 -0.5,-1 0,-4Z" fill="#C9A96E" opacity="0.35"/>
+    </g>
+    <g transform="translate(680, 350)">
+      <path d="M0,-3 C0.4,-0.8 0.8,-0.4 3,0 C0.8,0.4 0.4,0.8 0,3 C-0.4,0.8 -0.8,0.4 -3,0 C-0.8,-0.4 -0.4,-0.8 0,-3Z" fill="#D4878F" opacity="0.3"/>
+    </g>
+  </g>
+</svg>
